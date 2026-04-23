@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeebSight</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 19V5a2 2 0 012-2h13a1 1 0 011 1v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M4 19a2 2 0 002 2h13a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 7h8M8 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">WeebSight</span>
+      <span class="logo-sub">/ downloader</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Lookup card ── -->
+    <section class="card" id="lookup-card">
+      <h2 class="card-title">Find a Series</h2>
+      <p class="hint">
+        Paste the full WeebCentral URL <em>or</em> just the series identifier from
+        <code>weebcentral.com/series/<strong>IDENTIFIER</strong></code>
+      </p>
+      <div class="input-row">
+        <input
+          id="series-input"
+          type="text"
+          placeholder="Identifier or full URL…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="lookup-btn" class="btn-primary">Look Up</button>
+      </div>
+      <p id="lookup-error" class="error-msg hidden"></p>
+    </section>
+
+    <!-- ── Series info ── -->
+    <section id="series-section" class="hidden">
+
+      <div class="card series-card" id="series-card">
+        <img id="series-cover" class="cover-img" src="" alt="Cover" />
+        <div class="series-info">
+          <h2 id="series-title" class="series-title"></h2>
+          <div id="series-meta" class="series-meta"></div>
+          <p id="series-desc" class="series-desc"></p>
+        </div>
+      </div>
+
+      <!-- ── Chapter list ── -->
+      <div class="card" id="chapters-card">
+        <div class="chapters-header">
+          <h3 class="chapters-heading">
+            Chapters
+            <span id="chapter-count" class="badge">0</span>
+          </h3>
+          <div class="chapter-controls">
+            <button id="select-all-btn" class="btn-ghost btn-sm">Select All</button>
+            <button id="deselect-all-btn" class="btn-ghost btn-sm">Deselect All</button>
+            <span id="selected-count" class="selected-count">0 selected</span>
+          </div>
+        </div>
+
+        <div class="chapter-filter-row">
+          <input id="chapter-filter" type="text" placeholder="Filter chapters…" />
+        </div>
+
+        <div id="chapters-list" class="chapters-list" role="list"></div>
+      </div>
+
+      <!-- ── Download bar ── -->
+      <div class="card download-bar" id="download-bar">
+        <p id="download-status" class="download-status"></p>
+        <button id="download-btn" class="btn-primary btn-lg" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="btn-icon">
+            <path d="M12 3v13M7 12l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 20h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Download Selected
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ── Loading overlay ── -->
+  <div id="loading-overlay" class="loading-overlay hidden" aria-live="polite">
+    <div class="spinner"></div>
+    <p id="loading-text">Loading…</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
